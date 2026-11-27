@@ -242,6 +242,9 @@
     box-shadow: 8px 8px 0 var(--btn-shadow);
   }
 
+  /* NRX02 / NRX03: 横長の基板の図は表と裏を縦に並べる */
+  .pcbs.wide { grid-template-columns: 1fr; }
+
   /* 機体発見アラーム: 機体の写真に、ブザー単体の写真を重ねる */
   .work.alarm { flex: none; align-items: center; padding-top: clamp(40px, 8vh, 80px); padding-bottom: clamp(40px, 8vh, 72px); }
   .work.alarm .work-text { padding-bottom: 0; }
@@ -296,16 +299,53 @@
 
   <section class="wrap work board">
     <div class="work-text">
-      <h2><span class="nw">S-FHSS</span> <span class="nw">受信機</span> <span class="nw">NRX01 / 02 / 03</span></h2>
-      <p>CC2500 の小さな受信モジュール NRX01 と、それを使った Futaba S-FHSS 受信機です。</p>
+      <h2><span class="nw">NRX03</span> <span class="nw">S-FHSS</span> <span class="nw">小型ジャイロ受信機</span></h2>
+      <p>NRX01 を上に重ねて載せる、27.5 × 21 mm の Futaba S-FHSS 受信機です。</p>
       <ul class="feat">
-        <li><b>NRX01 SPI制御受信モジュール</b>：14 × 20 mm の無線部、受信のみ</li>
-        <li><b>NRX02 全部入り受信機</b>：XIAO MG24 Sense で S.BUS・PWM、ブラックボックス、Bluetooth</li>
-        <li><b>NRX03 小型ジャイロ受信機</b>：27.5 × 21 mm、6 軸センサー、S.BUS・PWM</li>
-        <li>技適のない無線部からは電波を出さない設計</li>
+        <li><b>S.BUS</b> と <b>PWM 6 ch</b>（S.BUS の端子は設定で 7 ch 目にも）</li>
+        <li><b>6 軸センサー</b>：ジャイロ機能に使う予定</li>
+        <li><b>Bluetooth で設定</b>：開発中の Bluetooth モジュールをつなぐと、スマホや PC から調整</li>
+      </ul>
+      <a class="btn" href="/Receiver/nrx03.html">NRX03 のページを開く</a>
+    </div>
+
+    <div class="pcbs wide">
+      <img src="nrx03_top.png" width="1888" height="1444" alt="NRX03 基板の表面の図。左にサーボ端子、右に CH32V006 と 6 軸センサー">
+      <img src="nrx03_bottom.png" width="1881" height="1443" alt="NRX03 基板の裏面の図。端子名と「に」のロゴ">
+    </div>
+  </section>
+
+  <section class="wrap work board">
+    <div class="work-text">
+      <h2><span class="nw">NRX02</span> <span class="nw">XIAO MG24</span> <span class="nw">Sense</span> <span class="nw">全部入り受信機</span></h2>
+      <p>NRX01 と XIAO MG24 Sense を 1 枚の基板にまとめた、Futaba S-FHSS 受信機です。</p>
+      <ul class="feat">
+        <li><b>S.BUS 16 ch</b> と <b>PWM 6 ch</b> を同時に出力</li>
+        <li><b>ブラックボックス</b>：100 Hz で 4 MB に記録、Betaflight / Rotorflight 互換</li>
+        <li><b>フライトシミュレーター</b>：Bluetooth ゲームパッドとして PC につながる</li>
+        <li><b>Web アプリ</b>：USB か Bluetooth で、ログ保存・バインド</li>
+      </ul>
+      <a class="btn" href="/Receiver/nrx02.html">NRX02 のページを開く</a>
+      <p class="more"><a href="/Receiver/app.html">Receiver ソフトを開く →</a></p>
+    </div>
+
+    <div class="pcbs wide">
+      <img src="nrx02_top.png" width="1894" height="1152" alt="NRX02 基板の表面の図。左にサーボ端子、右に XIAO MG24 Sense と NRX01 の取り付け位置">
+      <img src="nrx02_bottom.png" width="1885" height="1149" alt="NRX02 基板の裏面の図">
+    </div>
+  </section>
+
+  <section class="wrap work board">
+    <div class="work-text">
+      <h2><span class="nw">NRX01</span> <span class="nw">S-FHSS</span> <span class="nw">SPI制御受信モジュール</span></h2>
+      <p>TI CC2500 を載せた 14 × 20 mm の小さな 2.4 GHz 受信モジュールです。マイコンから SPI で制御します。</p>
+      <ul class="feat">
+        <li><b>受信のみ</b>：技適のない無線部からは電波を出さない設計</li>
+        <li><b>SPI で制御</b>：SPI 4 本と受信割込み、電源の 8 ピン</li>
+        <li>無線部は TI の CC2500 参照設計を 1:1 で使用</li>
       </ul>
       <a class="btn" href="/Receiver/">NRX01 のページを開く</a>
-      <p class="more"><a href="/Receiver/nrx02.html">NRX02 全部入り受信機 →</a><br><a href="/Receiver/nrx03.html">NRX03 小型ジャイロ受信機 →</a><br><a href="https://github.com/WestIsland34/Receiver">仕様書とソース (GitHub) →</a></p>
+      <p class="more"><a href="https://github.com/WestIsland34/Receiver">仕様書とソース (GitHub) →</a></p>
     </div>
 
     <div class="pcbs">

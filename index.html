@@ -272,7 +272,7 @@
   }
 
   /* 超高性能機体発見アラーム LAlarm2: 丸い基板の表と裏、重さ 1 g を大きく */
-  .lalarm2 .dev, .nrx01e .dev {
+  .lalarm2 .dev, .nrx01e .dev, .nrx04 .dev {
     display: inline-block; margin-bottom: .5rem; padding: .1em .8em;
     font-weight: 700; font-size: .95rem;
     color: var(--btn-text); background: var(--btn-bg); border-radius: 999px;
@@ -320,6 +320,25 @@
     <h1><span class="title"><span class="shine">にしやん工房</span><i class="spark" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i><i class="spark" aria-hidden="true"></i></span></h1>
     <p>つくったものを、ここに置いています。</p>
   </header>
+
+  <section class="wrap work board nrx04">
+    <div class="work-text">
+      <span class="dev">開発中</span>
+      <h2><span class="nw">NRX04</span> <span class="nw">S-FHSS</span> <span class="nw">超小型ジャイロ受信機</span></h2>
+      <p>NRX01 を上に重ねて載せる、25.5 × 16 mm・厚さ 0.8 mm の Futaba S-FHSS 受信機です。</p>
+      <ul class="feat">
+        <li><b>PWM 3 ch</b> と <b>S.BUS</b>（S.BUS の端子は設定で 4 ch 目にも）</li>
+        <li><b>2 段のサーボ端子</b>：プラグを横に寝かせて挿し、薄く小さく</li>
+        <li><b>6 軸センサー</b>：ジャイロ機能に使う予定</li>
+      </ul>
+      <a class="btn" href="/Receiver/nrx04.html">NRX04 のページを開く</a>
+    </div>
+
+    <div class="pcbs wide">
+      <img src="nrx04_top.png" width="1720" height="895" alt="NRX04 基板の表面の図。左に 2 段の L 型サーボ端子、右に CH32V006 と NRX01 をつなぐパッド">
+      <img src="nrx04_bottom.png" width="1712" height="895" alt="NRX04 基板の裏面の図。端子名、NRX04 v1.0、「に」のロゴ、Designed in Japan">
+    </div>
+  </section>
 
   <section class="wrap work board nrx01e">
     <div class="work-text">

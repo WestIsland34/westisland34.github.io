@@ -9,8 +9,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#FFC400">
-<title>超高性能機体発見アラーム LAlarm2（開発中） | にしやん工房</title>
-<meta name="description" content="重さ 1 g・直径 10 mm の超高性能機体発見アラーム。CRSF・S.BUS・PWM を自動で見分け、送信機のスイッチや電波が途切れたときにも鳴らします。マイコンは CH32V006。">
+<title>超高性能機体発見アラーム LAlarm2 Ver1.0 | にしやん工房</title>
+<meta name="description" content="重さ 1 g・直径 10 mm の超高性能機体発見アラーム。S.BUS・PWM を自動で見分け、送信機のスイッチや電波が途切れたときにも鳴らします。マイコンは CH32V006。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
@@ -196,9 +196,10 @@
   <a class="back" href="/">← にしやん工房</a>
 
   <header class="hero">
-    <span class="badge">開発中</span>
+    <span class="badge">Ver1.0</span>
     <h1><span class="hi nw">超高性能</span><span class="nw">機体発見アラーム</span><span class="ver">LAlarm2</span></h1>
-    <p class="lead">受信機の信号を読めるようにした、2 代目の機体発見アラームです。CRSF・S.BUS・PWM を自動で見分けて、送信機のスイッチや、電波が途切れたときにも鳴らします。</p>
+    <p class="lead">受信機の信号を読めるようにした、2 代目の機体発見アラームです。S.BUS・PWM を自動で見分けて、送信機のスイッチや、電波が途切れたときにも鳴らします。</p>
+    <a class="btn" href="manual/">使い方の説明書</a>
   </header>
 
   <div class="stats">
@@ -220,35 +221,35 @@
   <section class="card">
     <h2>いまの状態</h2>
     <ul class="steps">
-      <li class="done"><span class="st">済み</span><span>回路と基板の設計</span></li>
-      <li class="done"><span class="st">済み</span><span>JLCPCB に基板と部品の実装を注文（2026 年 11 月 27 日）</span></li>
-      <li class="done"><span class="st">済み</span><span>プログラムのビルド</span></li>
-      <li class="now"><span class="st">これから</span><span>基板が届いたらブザーをはんだ付けして、実機で動きを確かめる</span></li>
+      <li class="done"><span class="st">済み</span><span>回路と基板の設計、JLCPCB で基板と部品の実装（2026 年 11 月 27 日に注文）</span></li>
+      <li class="done"><span class="st">済み</span><span>ブザーをはんだ付けして、実機で動きを確かめた</span></li>
+      <li class="done"><span class="st">済み</span><span>S.BUS（フタバ T6J と S.BUS 受信機）と PWM（受信機とサーボテスター）で確かめた</span></li>
+      <li class="now"><span class="st">Ver1.0</span><span>2026 年 12 月 12 日、この状態を Ver1.0 としました</span></li>
     </ul>
-    <p class="note">このページの内容は設計の段階のものです。実機で試したあとに変わることがあります。</p>
+    <p class="note">CRSF（ELRS など）は、動きを確かめられていないので、Ver1.0 では対応していません。</p>
   </section>
 
   <section class="card">
     <h2>鳴る条件</h2>
     <p>初代と同じく、1 分ごとに分報が鳴り、7 分後からはアラームが鳴り続けます。さらに、信号線 S を受信機につなぐと、次のときにも鳴らします。</p>
     <ul class="conn">
-      <li><b>送信機のスイッチ</b>：決めたチャンネル（CRSF・S.BUS は 8 チャンネル目）を入れると鳴ります。墜落した機体を、手元のスイッチで鳴らして探せます。</li>
+      <li><b>送信機のスイッチ（S.BUS）</b>：決めたチャンネルが 1700 µs 以上になると鳴ります。はじめは 8 チャンネル目で、送信機のスイッチを 5 往復させて、好きなチャンネルを覚えさせられます。</li>
+      <li><b>送信機のスイッチやボリューム（PWM）</b>：つないだ 1 本のチャンネルが 1100 µs より上で鳴ります。2000 µs に近いほど速く鳴ります。</li>
       <li><b>電波が途切れたとき</b>：一度受信したあとに信号が 1 秒途切れると鳴ります。遠くに落ちて電波が届かなくなったときや、送信機の電源を切ったときです。</li>
       <li><b>S.BUS のフェイルセーフ</b>：受信機がフェイルセーフになったら鳴ります。</li>
     </ul>
-    <p class="note">PWM のときは、つないだ 1 本のチャンネルで判断します。</p>
+    <p class="note">くわしくは<a href="manual/">使い方の説明書</a>を見てください。</p>
   </section>
 
   <section class="card">
     <h2>信号の種類を自動で見分ける</h2>
-    <p>電源を入れると、信号線の様子を見て CRSF・S.BUS・PWM・未接続のどれかを自動で見分けます。設定は要りません。見分けた種類は、短い「ピッ」の回数で知らせます。</p>
+    <p>電源を入れると、起動の曲を流したあと、信号線の様子を見て S.BUS・PWM・未接続のどれかを自動で見分けます。設定は要りません。見分けた種類は、短い「ピッ」の回数で知らせます。</p>
     <ul class="beeps">
-      <li><span class="min">CRSF</span><span class="dots"><i></i><span>1 回（ELRS など）</span></span></li>
       <li><span class="min">S.BUS</span><span class="dots"><i></i><i></i><span>2 回</span></span></li>
       <li><span class="min">PWM</span><span class="dots"><i></i><i></i><i></i><span>3 回</span></span></li>
       <li><span class="min">未接続</span><span class="dots"><span>鳴らない（時間だけで鳴らす）</span></span></li>
     </ul>
-    <p class="note">ELRS の受信機は、送信機とつながる前から CRSF と分かります。つなぎ直したり受信機を替えたりしても、3 秒ほどで見分け直します。</p>
+    <p class="note">つなぎ直したり受信機を替えたりしても、3 秒ほどで見分け直します。</p>
   </section>
 
   <section class="card">
@@ -264,7 +265,7 @@
       <tbody>
         <tr><th>マイコン</th><td>PIC10F202</td><td class="new">CH32V006（RISC-V）</td></tr>
         <tr><th>鳴る条件</th><td>時間だけ</td><td class="new">時間＋送信機のスイッチ＋電波の途切れ</td></tr>
-        <tr><th>受信機の信号</th><td>—</td><td class="new">CRSF・S.BUS・PWM を自動で見分ける</td></tr>
+        <tr><th>受信機の信号</th><td>—</td><td class="new">S.BUS・PWM を自動で見分ける</td></tr>
         <tr><th>端子</th><td>G・V・D</td><td>G・S・V</td></tr>
         <tr><th>大きさ</th><td>φ10 mm</td><td>φ10 mm（ケース込み）</td></tr>
         <tr><th>重さ</th><td>1 g</td><td class="new">1 g（性能が上がっても同じ重さ）</td></tr>
@@ -273,16 +274,24 @@
   </section>
 
   <section class="card">
-    <h2>仕様（予定）</h2>
+    <h2>仕様（Ver1.0）</h2>
     <dl class="spec">
       <dt>大きさ</dt><dd>直径 φ10 mm（ケース込み。基板は φ9 mm）</dd>
       <dt>重さ</dt><dd><b>1 g</b></dd>
       <dt>マイコン</dt><dd>CH32V006F8U7（QFN-20、3 × 3 mm）</dd>
       <dt>ブザー</dt><dd>GMC0942YB-8R2700</dd>
       <dt>端子</dt><dd>V（電源）・G（GND）・S（受信機の信号）</dd>
-      <dt>受信機の信号</dt><dd>CRSF・S.BUS・PWM（自動で見分ける）</dd>
+      <dt>受信機の信号</dt><dd>S.BUS・PWM（自動で見分ける）。CRSF は Ver1.0 では非対応</dd>
+      <dt>電源</dt><dd>受信機の電源（5 V まで）</dd>
       <dt>書き込み</dt><dd>WCH-LinkE を端子 W（SWIO）と G につなぐ</dd>
+      <dt>プログラム</dt><dd><a href="firmware/LAlarm2_v1.0.bin" download>LAlarm2_v1.0.bin</a>（Ver1.0、2026 年 12 月 12 日）。書き込み方は<a href="manual/#write">説明書</a>に</dd>
     </dl>
+  </section>
+
+  <section class="card">
+    <h2>使い方の説明書</h2>
+    <p>つなぎ方、鳴る条件、スイッチのチャンネルの覚えさせ方、困ったときのことをまとめました。</p>
+    <a class="btn" href="manual/">説明書を開く</a>
   </section>
 
   <section class="card">

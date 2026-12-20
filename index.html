@@ -273,7 +273,7 @@
   }
 
   /* 超高性能機体発見アラーム LAlarm2: 丸い基板の表と裏、重さ 1 g を大きく */
-  .lalarm2 .dev, .nrx01e .dev, .nrx04 .dev {
+  .lalarm2 .dev, .nrx01e .dev, .nrx04 .dev, .nrxusb .dev {
     display: inline-block; margin-bottom: .5rem; padding: .1em .8em;
     font-weight: 700; font-size: .95rem;
     color: var(--btn-text); background: var(--btn-bg); border-radius: 999px;
@@ -322,6 +322,26 @@
     <p>つくったものを、ここに置いています。</p>
     <p class="contact"><a class="btn" href="/contact/">お問い合わせ</a></p>
   </header>
+
+  <section class="wrap work board nrxusb">
+    <div class="work-text">
+      <span class="dev">試作</span>
+      <h2><span class="nw">NRXUSB</span> <span class="nw">S-FHSS</span> <span class="nw">USB</span> <span class="nw">ジョイスティック</span><span class="nw">受信機</span></h2>
+      <p>Futaba S-FHSS の送信機を、パソコンのジョイスティックにする受信機です。NRX01 を載せて、USB に挿すだけで使えます。</p>
+      <ul class="feat">
+        <li><b>ドライバー不要</b>：パソコンにはゲームコントローラーとして見えます（Windows で確認）</li>
+        <li><b>Futaba WSC-1 の上位互換</b>：8 チャンネルの軸の値と割り当ては WSC-1 と同じ。さらに CH5〜CH8 のスイッチを、ボタンとしても使えます</li>
+        <li><b>ブラウザで動作確認</b>：インストールなしで、全チャンネルの動きを見られます</li>
+      </ul>
+      <a class="btn" href="/Receiver/nrxusb.html">NRXUSB のページを開く</a>
+      <p class="more"><a href="/Receiver/nrxusb_manual.html">説明書 →</a>　<a href="/Receiver/nrxusb_test.html">動作確認（Web アプリ）→</a></p>
+    </div>
+
+    <div class="pcbs wide">
+      <img src="nrxusb_top.jpg" width="1600" height="901" alt="NRXUSB と NRX01 をつないだところ（表面）。左に USB タイプA のプラグ、中央に CH32X035・RGB LED・バインドボタン、右に NRX01">
+      <img src="nrxusb_bottom.jpg" width="1600" height="901" alt="NRXUSB と NRX01 の裏面。NRXUSB v1.0 の文字、NRX01 のピン名、Designed in Japan、「に」のロゴ">
+    </div>
+  </section>
 
   <section class="wrap work board nrx04">
     <div class="work-text">
